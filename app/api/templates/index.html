@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datarisk — Predição de Inadimplência</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Predição de Inadimplência</h1>
+        <p class="subtitulo">Insira os dados do cliente para estimar a probabilidade de inadimplência</p>
+
+        <form id="form-predicao">
+            <div class="grid">
+                <div class="campo">
+                    <label>Renda Anual (R$)</label>
+                    <input type="number" id="renda_anual" placeholder="ex: 48000" required>
+                </div>
+                <div class="campo">
+                    <label>Idade</label>
+                    <input type="number" id="idade" placeholder="ex: 35" required>
+                </div>
+                <div class="campo">
+                    <label>Qtd. Contratos Histórico</label>
+                    <input type="number" id="qtd_contratos_historico" placeholder="ex: 3" required>
+                </div>
+                <div class="campo">
+                    <label>Maior Atraso Histórico (dias)</label>
+                    <input type="number" id="max_atraso_previos" placeholder="ex: 0" required>
+                </div>
+                <div class="campo">
+                    <label>% Parcelas com Atraso</label>
+                    <input type="number" step="0.01" id="perc_atrasos_previos" placeholder="ex: 0.05" required>
+                </div>
+                <div class="campo">
+                    <label>Valor do Crédito (R$)</label>
+                    <input type="number" id="valor_credito" placeholder="ex: 15000" required>
+                </div>
+                <div class="campo">
+                    <label>Qtd. Parcelas Planejadas</label>
+                    <input type="number" id="qtd_parcelas_planejadas" placeholder="ex: 12" required>
+                </div>
+            </div>
+
+            <button type="submit">Analisar Cliente</button>
+        </form>
+
+        <div id="resultado" class="resultado hidden">
+            <h2>Resultado da Análise</h2>
+            <div class="resultado-grid">
+                <div class="card">
+                    <span class="label">Probabilidade de Inadimplência</span>
+                    <span class="valor" id="probabilidade"></span>
+                </div>
+                <div class="card">
+                    <span class="label">Classificação de Risco</span>
+                    <span class="valor" id="classificacao"></span>
+                </div>
+            </div>
+        </div>
+
+        <div id="erro" class="erro hidden"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
